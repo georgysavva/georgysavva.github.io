@@ -316,10 +316,11 @@ filtered_bibtex_keywords:
     website,
     preview,
     altmetric,
+    authors_to_self,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
-max_author_limit: 3 # leave blank to always show all authors; the list always runs at least to the owner's own name (_layouts/bib.html)
+max_author_limit: # leave blank to always show all authors; an entry with authors_to_self={true} shows authors up to the owner's own name, then "N more authors" (_layouts/bib.html)
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.

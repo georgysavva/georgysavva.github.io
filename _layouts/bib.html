@@ -41,15 +41,16 @@
         {% assign author_array_limit = author_array_size %}
         {%- if site.max_author_limit and author_array_size > site.max_author_limit %}
           {% assign author_array_limit = site.max_author_limit %}
-          {%- comment -%} Show the list at least up to the site owner's own name; hide only the authors after it. {%- endcomment -%}
+        {% endif %}
+        {%- comment -%} An entry with authors_to_self={true} shows its authors up to the site owner's own name and hides the rest behind "N more authors". {%- endcomment -%}
+        {%- if entry.authors_to_self -%}
           {%- for author in entry.author_array -%}
             {%- assign self_last_name = author.last | remove: "¶" | remove: "&" | remove: "*" | remove: "†" | remove: "^" -%}
             {%- if site.scholar.last_name contains self_last_name and site.scholar.first_name contains author.first -%}
-              {%- if forloop.index > author_array_limit -%}{% assign author_array_limit = forloop.index %}{%- endif -%}
+              {%- assign author_array_limit = forloop.index -%}
             {%- endif -%}
           {%- endfor -%}
-          {%- if author_array_limit >= author_array_size -%}{% assign author_array_limit = author_array_size %}{%- endif -%}
-        {% endif %}
+        {%- endif -%}
 
         {%- for author in entry.author_array limit: author_array_limit -%}
           {%- assign author_is_self = false -%}
